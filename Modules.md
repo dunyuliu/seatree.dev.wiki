@@ -119,3 +119,43 @@ SEATREE is module-based, allowing researchers to add their own tools. Current mo
 - Grid search methods
 
 **Location**: `modules/seismo/nonlinloc/`
+
+---
+
+## Module Structure
+
+Each SEATREE module follows a standard structure:
+
+```
+modules/<category>/<module_name>/
+├── src/              # Source code (Fortran, C, etc.)
+├── bin/              # Compiled binaries
+├── objects/          # Object files
+├── <module>.py       # Python wrapper
+├── <module>GUI.py    # GUI panel
+└── README.md         # Module documentation
+```
+
+## Adding Your Own Module
+
+To add a new module to SEATREE:
+
+1. Create module class inheriting from `Module` base class
+2. Implement required methods:
+   - `__init__()`: Initialize module
+   - `getPanel()`: Return GTK widget for control panel
+   - `setDefaults()`: Initialize with main window reference
+   - `getPlotter()`: Return plotter widget
+   - `getOutput()`: Return command history
+   - `clearOutput()`: Clear command history
+   - `cleanup()`: Clean up resources
+
+3. Add module to configuration:
+   - Edit `python3/conf/conf.xml`
+   - Add module entry with class name and import path
+
+4. Create module configuration:
+   - Create `python3/conf/<module>/<module>Conf.xml`
+   - Specify paths to binaries and data
+
+See existing modules for examples.
