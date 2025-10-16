@@ -1,6 +1,3 @@
-
-# Installation Guide
-
 ## System Requirements
 
 - **Linux**: Ubuntu 22.04 or later (recommended)
